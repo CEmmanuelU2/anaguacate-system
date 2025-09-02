@@ -7,7 +7,7 @@ import '../css/MisionVision.css'; // Estilos globales
 const MisionVision = () => {
   return (
     <div className="mision-vision-page">
-      <TituloSeccion titulo="Misión y Visión" />
+      <TituloSeccion titulo=" 📄 Misión y Visión" />
 
       <div className="mision-vision-container">
         {/* Sección Misión */}

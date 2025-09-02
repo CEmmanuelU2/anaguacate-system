@@ -1,0 +1,80 @@
+/* ==========================================================
+   Estilos para la página de variedades de aguacate
+   ========================================================== */
+.variedades-container {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.variedades-titulo {
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  color: #1b3d12;
+}
+
+/* Grid de variedades */
+.variedades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.variedad-card {
+  background: #fff;
+  border: 2px solid #d6e8c2;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.variedad-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+.variedad-nombre {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #2a5a1f;
+  margin-bottom: 10px;
+}
+
+.variedad-desc {
+  font-size: 0.95rem;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.btn-variedad {
+  padding: 8px 16px;
+  background-color: #4caf50;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-variedad:hover {
+  background-color: #3e8e41;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .variedades-titulo {
+    font-size: 1.8rem;
+  }
+
+  .variedad-card {
+    padding: 16px;
+  }
+
+  .btn-variedad {
+    width: 100%;
+  }
+}

@@ -1,96 +1,324 @@
-/* ==========================================================================
-   === PÁGINA DE CONTACTO ===
-   Contenedor principal centrado y limpio
-   ========================================================================== */
-
-.contacto-page {
-  max-width: 600px;       /* Limita ancho máximo para buena legibilidad */
-  margin: 0 auto;         /* Centra horizontalmente */
-  padding: 2rem 1.5rem;   /* Espaciado interno */
-  background-color: #fafaf4;
-  border-radius: 12px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+/* ========================================================================== */
+/* VARIABLES GLOBALES */
+/* ========================================================================== */
+:root {
+  --color-primary: #4a7c30;
+  --color-primary-dark: #2e4f14;
+  --color-secondary: #375e12;
+  --color-accent: #f9f871;
+  --color-bg-light: #fafaf4;
+  --color-bg-white: #ffffff;
+  --color-text-dark: #3b3b1c;
+  --color-text-muted: #6e7b3d;
+  --color-border: #c4d6a7;
+  --shadow-light: 0 4px 10px rgba(0, 0, 0, 0.15);
+  --radius-md: 10px;
+  --radius-lg: 12px;
 }
 
-/* ==========================================================================
-   === FORMULARIO DE CONTACTO ===
-   Diseño vertical, sencillo y accesible
-   ========================================================================== */
+/* ========================================================================== */
+/* ESTILOS GENERALES */
+/* ========================================================================== */
+body {
+  margin: 0;
+  padding-top: 80px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9f9;
+  overflow-x: hidden; /* evita scroll horizontal */
+}
+
+/* ========================================================================== */
+/* HEADER PRINCIPAL */
+/* ========================================================================== */
+.Inicio-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  box-shadow: var(--shadow-light);
+  z-index: 1000;
+  font-weight: 600;
+  gap: 10px;
+}
+
+/* LOGO Y TÍTULO */
+.logo-title {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.logo-small {
+  width: 50px;
+  margin-right: 10px;
+  filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.4));
+  flex-shrink: 0;
+}
+
+.logo-title h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e6f2d4;
+  text-shadow: 1px 1px 2px #284018;
+  margin: 0;
+  user-select: none;
+}
+
+.subtitle {
+  font-size: 0.8rem;
+  color: #dbe7b6;
+  margin: 2px 0 0;
+  font-weight: 500;
+}
+
+/* REDES SOCIALES HEADER */
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+  flex: 1 1 auto;
+  min-width: 150px;
+}
+
+.social-links a {
+  color: #c9e4a2;
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.email {
+  color: #d3e9b9;
+  font-size: 0.9rem;
+}
+
+.user {
+  width: 38px;
+  border-radius: 50%;
+  background: #d4e7c1;
+  padding: 4px;
+  box-shadow: inset 0 0 5px #a2b880;
+}
+
+.user.active {
+  box-shadow: 0 0 10px 2px #a2ff7a;
+}
+
+/* MENÚ PERFIL */
+.profile-container {
+  position: relative;
+  cursor: pointer;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  background: var(--color-bg-white);
+  border: 1px solid #ccc;
+  border-radius: var(--radius-md);
+  padding: 10px;
+  list-style: none;
+  z-index: 1001;
+  min-width: 160px;
+  box-shadow: var(--shadow-light);
+}
+
+.profile-menu li {
+  margin: 6px 0;
+}
+
+.profile-menu li a {
+  color: var(--color-secondary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.profile-menu li a:hover {
+  color: var(--color-primary);
+}
+
+/* BOTÓN HAMBURGUESA */
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #dbe7b9;
+  cursor: pointer;
+  display: none;
+  transition: transform 0.3s;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.2);
+}
+
+/* MENÚ RESPONSIVE */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+  .social-links.desktop {
+    display: none;
+  }
+  .social-links.mobile {
+    flex-direction: column;
+    background: var(--color-primary-dark);
+    padding: 12px 15px;
+    border-radius: var(--radius-md);
+    margin-top: 10px;
+    color: #d3e9b9;
+    font-weight: 600;
+    gap: 12px;
+    animation: slideDown 0.3s ease-out;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-15%); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .profile-menu {
+    right: 10px;
+    top: 55px;
+    min-width: 200px;
+  }
+
+  body {
+    padding-top: 60px;
+    font-size: 0.95rem;
+  }
+
+  .logo-large {
+    width: 150px;
+    margin-bottom: 20px;
+  }
+
+  .footer-menu {
+    gap: 15px;
+    font-size: 0.9rem;
+    padding: 10px 0;
+  }
+
+  .testimonios {
+    padding: 2rem 1rem;
+    margin: 30px 10px 60px;
+  }
+
+  .lista-testimonios {
+    grid-template-columns: 1fr; /* una columna */
+  }
+
+  .contact-container {
+    flex-direction: column;
+    margin: 20px 10px 40px;
+    padding: 1.5rem 1rem;
+  }
+
+  .contact-info, .contact-form {
+    flex: 1 1 100%;
+  }
+
+  .login-form {
+    width: 90%;
+    margin: 20px auto;
+    padding: 20px;
+  }
+
+  .login-float {
+    min-width: 90%;
+    top: 50px;
+    right: 5%;
+  }
+}
+
+/* ========================================================================== */
+/* PÁGINA DE CONTACTO (UNIFICADA) */
+/* ========================================================================== */
+.contacto-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  background-color: var(--color-bg-light);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-family: inherit;
+}
 
 .contacto-formulario {
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;           /* Separación vertical entre campos */
+  gap: 1.4rem;
 }
 
-/* Etiquetas que envuelven cada input/textarea para mejor control */
 .contacto-formulario label {
   display: flex;
   flex-direction: column;
   font-weight: 600;
-  color: #375e12;
+  color: var(--color-secondary);
   font-size: 1rem;
-  gap: 0.35rem;          /* Separación entre texto label y campo */
+  gap: 0.35rem;
 }
 
-/* Inputs y textarea con estilo uniforme */
 .contacto-formulario input[type="text"],
 .contacto-formulario input[type="email"],
 .contacto-formulario textarea {
   padding: 10px 12px;
   font-size: 1rem;
-  border: 1.8px solid #c4d6a7;
+  border: 1.8px solid var(--color-border);
   border-radius: 8px;
   background-color: #fffef8;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   font-family: inherit;
-  resize: vertical;       /* Solo textarea puede cambiar tamaño vertical */
-  min-height: 100px;      /* Aplica principalmente a textarea */
+  resize: vertical;
+  min-height: 100px;
 }
 
-/* Foco visible para accesibilidad */
-.contacto-formulario input[type="text"]:focus,
-.contacto-formulario input[type="email"]:focus,
+.contacto-formulario input:focus,
 .contacto-formulario textarea:focus {
   outline: none;
-  border-color: #4a7c30;
+  border-color: var(--color-primary);
   box-shadow: 0 0 6px rgba(74, 124, 48, 0.3);
 }
 
-/* Botón enviar */
 .contacto-formulario .btn-submit {
-  background: linear-gradient(135deg, #4a7c30, #2e4f14);
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
   color: #f0f0e8;
   font-weight: 700;
   font-size: 1.1rem;
   padding: 12px 25px;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   transition: background 0.4s ease, box-shadow 0.3s ease;
-  align-self: flex-start; /* Que no se estire a todo el ancho */
+  align-self: flex-start;
   margin-top: 16px;
 }
 
-/* Hover botón enviar */
 .contacto-formulario .btn-submit:hover {
   background: linear-gradient(135deg, #5c9344, #3a6121);
   box-shadow: 0 4px 12px rgba(74, 124, 48, 0.5);
 }
 
-/* Estilos para mensajes de error (desde React se inyectan inline,
-   pero aquí puedes definir clases si quieres) */
-.error-message {
-  color: red;
-  font-size: 0.85rem;
-  margin-top: 4px;
-}
-
-/* Mensaje de éxito (se inyecta inline en React, pero igual puedes
-   preparar una clase para estandarizar) */
 .submit-success {
-  color: #375e12;
+  color: var(--color-secondary);
   background-color: #dbe7b6;
   padding: 10px;
   border-radius: 8px;
@@ -98,9 +326,11 @@
   font-weight: 600;
 }
 
-/* ==========================================================================
-   === ADAPTACIÓN MÓVIL ===
-   ========================================================================== */
+.error-message {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
 
 @media (max-width: 480px) {
   .contacto-page {
@@ -108,8 +338,7 @@
     max-width: 100%;
   }
 
-  .contacto-formulario input[type="text"],
-  .contacto-formulario input[type="email"],
+  .contacto-formulario input,
   .contacto-formulario textarea {
     font-size: 0.95rem;
   }

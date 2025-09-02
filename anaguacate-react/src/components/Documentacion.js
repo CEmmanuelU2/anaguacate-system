@@ -28,8 +28,8 @@ const Documentacion = () => {
             <h3>📘 Estatutos</h3>
             <p>PDF · 1.2 MB · Estatutos y Fundación</p>
             {/* Enlace para descargar el PDF; asegúrate que la ruta sea correcta en tu servidor */}
-            <a href="/docs/estatutos.pdf" download className="btn-descargar" aria-label="Descargar Estatutos">
-              ⬇ Descargar
+            <a href="/docs/Estatutos.pdf" download className="btn-descargar" aria-label="Descargar Estatutos">
+              ⬇ Descargar Documento
             </a>
           </div>
         </div>
@@ -38,10 +38,10 @@ const Documentacion = () => {
         <div className="doc-card">
           <img src={juridicaImg} alt="Ficha Jurídica de la Asociación" />
           <div className="doc-info">
-            <h3>🏛️ Ficha Jurídica</h3>
+            <h3>🏛️ Ficha de Inscripcion Persona Jurídica</h3>
             <p>PDF · 750 KB · Persona Jurídica</p>
-            <a href="/docs/ficha-juridica.pdf" download className="btn-descargar" aria-label="Descargar Ficha Jurídica">
-              ⬇ Descargar
+            <a href="/docs/Persona_Individual .pdf" download className="btn-descargar" aria-label="Descargar Persona Jurídica">
+              ⬇ Descargar Documento
             </a>
           </div>
         </div>
@@ -50,10 +50,10 @@ const Documentacion = () => {
         <div className="doc-card">
           <img src={individualImg} alt="Ficha Individual" />
           <div className="doc-info">
-            <h3>👤 Ficha Individual</h3>
+            <h3>👤 Ficha de Inscripcion Persona Individual</h3>
             <p>PDF · 540 KB · Persona Individual</p>
-            <a href="/docs/ficha-individual.pdf" download className="btn-descargar" aria-label="Descargar Ficha Individual">
-              ⬇ Descargar
+            <a href="/docs/Persona_Jurídica.pdf" download className="btn-descargar" aria-label="Descargar Persona Individual">
+              ⬇ Descargar Documento
             </a>
           </div>
         </div>

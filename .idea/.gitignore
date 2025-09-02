@@ -1,3 +1,9 @@
 # Default ignored files
 /shelf/
 /workspace.xml
+
+# Ignorar variables de entorno
+.env
+.env.local
+.env.*.local
+dir

@@ -1,72 +1,85 @@
 // src/pages/Modulos.js
-// =========================================================
-// Componente que muestra la lista de módulos de trazabilidad.
-// Cada módulo tiene un ícono, un texto descriptivo y un enlace externo.
-// Buenas prácticas aplicadas:
-// - Uso de `map` con `index` como key (aceptable en listas estáticas).
-// - Atributos de accesibilidad (`rel`, `target` seguro).
-// - Estructura HTML semántica.
-// - Clases CSS organizadas para estilos consistentes.
-// =========================================================
+import React from "react";
+import { Link } from "react-router-dom";
+import "../css/Modulos.css"; // Estilos para los módulos
 
-import React from 'react';
-import '../css/Modulos.css'; // Asegúrate de que este archivo contenga estilos para las clases usadas
-
-const Modulos = () => {
-  // Lista de módulos (puede migrarse a un archivo JSON si crece)
+const Modulos = ({ isAuthenticated, handlePrivateClick }) => {
   const modulos = [
     {
-      icono: '🌱',
-      texto: 'Cultivo y manejo del aguacate',
-      link: 'https://ejemplo.com/cultivo',
+      icono: "🌱",
+      texto: "Variedades de Aguacate en Guatemala - AGuaPedia",
+      link: "/variedades",  // ← corregido
+      privado: false,
     },
     {
-      icono: '🚛',
-      texto: 'Logística y distribución',
-      link: 'https://ejemplo.com/logistica',
+      icono: "📝",
+      texto: "Módulo de Registro de Productores y Parcelas Agrícolas",
+      link: "/modules/registro",
+      privado: true,  // privada
     },
     {
-      icono: '🧪',
-      texto: 'Control de calidad y normativas',
-      link: 'https://ejemplo.com/calidad',
+      icono: "📅",
+      texto: "Módulo de Planificación y Seguimiento de Cultivos",
+      link: "/modules/planificacion",
+      privado: true,
     },
     {
-      icono: '📈',
-      texto: 'Comercialización nacional e internacional',
-      link: 'https://ejemplo.com/comercializacion',
+      icono: "🧪",
+      texto: "Módulo de Control de Insumos y Actividades Agrícolas",
+      link: "/modules/insumos",
+      privado: true,
     },
     {
-      icono: '🌱',
-      texto: 'Variables de Aguacate',
-      link: 'https://ejemplo.com/variables',
+      icono: "🌾",
+      texto: "Módulo de Registro de Cosechas y Producción por Parcela",
+      link: "/modules/cosechas",
+      privado: true,
+    },
+    {
+      icono: "🚛",
+      texto: "Módulo de Comercialización y Control de Entregas",
+      link: "/modules/comercializacion",
+      privado: true,
+    },
+    {
+      icono: "👥",
+      texto: "Módulo de Usuarios y Roles (Asociados, Técnicos, Administrador)",
+      link: "/modules/usuarios",
+      privado: true,
+    },
+    {
+      icono: "📊",
+      texto: "Módulo de Reportes Productivos y Estadísticas Agrícolas",
+      link: "/modules/reportes",
+      privado: true,
     },
   ];
 
   return (
     <section className="modulos-container">
-      {/* ==== Título principal ==== */}
-      <h2 className="modulos-titulo">Módulos de Trazabilidad</h2>
-
-      {/* ==== Lista de módulos ==== */}
+      <h2 className="modulos-titulo">🌿 Módulos de Trazabilidad</h2>
       <ul className="modulos-lista">
         {modulos.map((modulo, index) => (
           <li key={index} className="modulo-item">
-            <a
-              href={modulo.link}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to={modulo.link}
               className="modulo-link"
+              onClick={(e) => {
+                if (modulo.privado && !isAuthenticated) {
+                  handlePrivateClick(e, modulo.texto);
+                }
+              }}
             >
-              <span className="modulo-icono" aria-hidden="true">
-                {modulo.icono}
-              </span>
+              <span className="modulo-icono">{modulo.icono}</span>
               <span className="modulo-texto">{modulo.texto}</span>
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
     </section>
   );
-};
 
+
+
+};
 export default Modulos;
