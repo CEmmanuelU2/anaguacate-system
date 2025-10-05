@@ -1,3 +1,4 @@
+//src/pages/perfil.js
 import React from "react";
 
 const Perfil = () => {

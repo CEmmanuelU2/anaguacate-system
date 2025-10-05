@@ -1,0 +1,122 @@
+/* src/css/modules/Planificacion.css */
+
+/* --- Contenedor Principal --- */
+.planificacion-container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.planificacion-header {
+    margin-bottom: 40px;
+    border-bottom: 3px solid #00796b; /* Un verde institucional */
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+.planificacion-titulo {
+    font-size: 2.5em;
+    color: #1a4d2e; /* Verde oscuro fuerte */
+    font-weight: 700;
+}
+
+.planificacion-subtitulo {
+    font-size: 1.1em;
+    color: #555;
+    margin-top: 10px;
+}
+
+/* --- Estilo de Contenido (Grid tipo enciclopedia) --- */
+.planificacion-contenido {
+    display: grid;
+    /* Dos columnas para un mejor uso del espacio en pantallas grandes */
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 30px;
+}
+
+.fase-card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    transition: transform 0.3s ease-in-out;
+}
+
+.fase-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.fase-header {
+    display: flex;
+    align-items: center;
+    background-color: #f0fff0; /* Fondo muy claro para el encabezado */
+    padding: 15px;
+    border-bottom: 3px solid #388e3c; /* Borde verde fuerte */
+}
+
+.fase-icono {
+    font-size: 1.8em;
+    margin-right: 15px;
+    line-height: 1;
+}
+
+.fase-titulo {
+    font-size: 1.4em;
+    color: #1a4d2e;
+    margin: 0;
+    font-weight: 600;
+}
+
+.fase-descripcion {
+    padding: 15px 20px;
+    color: #333;
+    line-height: 1.6;
+    border-bottom: 1px dashed #ccc;
+}
+
+.fase-detalles {
+    list-style: none;
+    padding: 15px 20px 10px 40px;
+    margin: 0;
+    font-size: 0.95em;
+    color: #444;
+}
+
+.fase-detalles li {
+    position: relative;
+    padding-left: 15px;
+    margin-bottom: 8px;
+}
+
+.fase-detalles li::before {
+    content: "•";
+    color: #00796b; /* Viñeta color institucional */
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.fase-accion {
+    padding: 15px 20px;
+    text-align: right;
+}
+
+.btn-registro {
+    color: #1a4d2e;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 15px;
+    border: 2px solid #1a4d2e;
+    border-radius: 5px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.btn-registro:hover {
+    background-color: #1a4d2e;
+    color: #ffffff;
+}

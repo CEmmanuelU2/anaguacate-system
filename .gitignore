@@ -1,0 +1,17 @@
+# DIRECTORIOS DEL IDE (IntelliJ)
+.idea/
+*.iml
+
+# BACKEND (SPRING BOOT/MAVEN/GRADLE)
+/backend/target/
+/backend/build/ # Para Gradle
+/backend/*.log
+
+# FRONTEND (REACT/NODE)
+/frontend/node_modules/
+/frontend/build/
+/frontend/dist/
+
+# ARCHIVOS DE SISTEMA Y CONFIGURACIÓN SENSIBLE
+.DS_Store
+*.env # Archivos de variables de entorno
